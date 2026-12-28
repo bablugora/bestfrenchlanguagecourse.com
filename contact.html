@@ -1,261 +1,98 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact Us - Willkommen Academy | French Language Classes</title>
-    
-    <!-- SEO Meta Tags -->
-    <meta name="description" content="Contact Willkommen Academy for French language courses (A1, A2, B1). Get in touch with Rajesh Sir for online & offline class details and fee structure.">
-    <meta name="keywords" content="Contact Willkommen Academy, French Classes Contact, Learn French Haryana, French Tutor Phone Number">
-    <link rel="canonical" href="https://bestfrenchlanguagecourse.com/contact.html">
-
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9E253M02R1"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-9E253M02R1');
-    </script>
-    
-    <style>
-        * { 
-            margin: 0; 
-            padding: 0; 
-            box-sizing: border-box; 
-            font-family: Arial, sans-serif; 
-        }
-        body { 
-            background-color: #f8f9fa; 
-            color: #333; 
-        }
-        
-        /* Navigation / Header */
-        .contact-header {
-            background-image: linear-gradient(rgba(25, 52, 175, 0.9), rgba(25, 52, 175, 0.9)), url('images/academy.jpg');
-            background-size: cover;
-            background-position: center;
-            color: white;
-            padding: 60px 20px;
-            text-align: center;
-        }
-        .contact-header h1 { 
-            font-size: 40px; 
-            margin-bottom: 10px; 
-        }
-        .contact-header p { 
-            font-size: 18px; 
-            color: #ffcc00; 
-            font-weight: bold; 
-        }
-        
-        .back-btn {
-            display: inline-block;
-            margin-top: 20px;
-            color: white;
-            text-decoration: none;
-            border: 1px solid white;
-            padding: 8px 15px;
-            border-radius: 5px;
-            transition: background 0.3s ease;
-        }
-        .back-btn:hover {
-            background: rgba(255, 255, 255, 0.1);
-        }
-
-        /* Content Layout Grid */
-        .container { 
-            max-width: 1100px; 
-            margin: 50px auto; 
-            padding: 0 20px; 
-            display: grid;
-            grid-template-columns: 1.2fr 1fr;
-            gap: 40px; 
-        }
-        
-        .contact-form-section { 
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-        }
-        
-        .info-sidebar { 
-            background: white; 
-            padding: 30px; 
-            border-radius: 12px; 
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
-            height: fit-content; 
-        }
-
-        .section-title { 
-            font-size: 26px; 
-            color: #1934af; 
-            margin-bottom: 25px; 
-            border-bottom: 2px solid #ffcc00; 
-            padding-bottom: 5px; 
-        }
-        
-        /* Form Inputs Styling */
-        .form-group {
-            margin-bottom: 20px;
-        }
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: bold;
-            font-size: 14px;
-            color: #555;
-        }
-        .form-group input, .form-group textarea {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #ddd;
-            border-radius: 6px;
-            font-size: 15px;
-            outline: none;
-            transition: border-color 0.3s ease;
-        }
-        .form-group input:focus, .form-group textarea:focus {
-            border-color: #1934af;
-        }
-        
-        /* Contact Detail Rows */
-        .contact-detail-list {
-            list-style: none;
-            margin-bottom: 25px;
-        }
-        .contact-detail-list li {
-            padding: 15px 0;
-            border-bottom: 1px solid #eee;
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-        }
-        .contact-detail-list li:last-child {
-            border-bottom: none;
-        }
-        .contact-detail-list span.label {
-            font-weight: bold;
-            color: #1934af;
-            font-size: 14px;
-        }
-        .contact-detail-list span.value {
-            font-size: 16px;
-            color: #333;
-            line-height: 1.4;
-        }
-        
-        /* Buttons styling */
-        .submit-btn {
-            display: block;
-            width: 100%;
-            background-color: #1934af;
-            color: white;
-            text-align: center;
-            padding: 14px;
-            border: none;
-            font-size: 16px;
-            font-weight: bold;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: background 0.3s ease;
-        }
-        .submit-btn:hover {
-            background-color: #12268a;
-        }
-
-        .whatsapp-btn {
-            display: block;
-            background-color: #09a726;
-            color: white;
-            text-align: center;
-            padding: 15px;
-            text-decoration: none;
-            font-weight: bold;
-            border-radius: 8px;
-            margin-top: 10px;
-            box-shadow: 0 4px 10px rgba(9, 167, 38, 0.3);
-            transition: background 0.3s ease;
-        }
-        .whatsapp-btn:hover { 
-            background-color: #078c1e; 
-        }
-
-        /* Responsive Viewport Breakpoint */
-        @media (max-width: 768px) { 
-            .container { 
-                grid-template-columns: 1fr; 
-                gap: 30px;
-            } 
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Best French Language Course</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="tricolor"></div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span class="brand-dot"></span><span>French Academy</span></a>
+     <nav class="links" id="navLinks">
+  <div class="dropdown" id="coursesDropdown">
+    <button class="drop-btn" id="coursesDropBtn" type="button" aria-expanded="false">
+      Courses ▾
+    </button>
+    <div class="drop-menu" role="menu">
+      <a href="index.html#courses" role="menuitem">All Courses</a>
+      <a href="french-a1.html" role="menuitem">French A1</a>
+      <a href="french-a2.html" role="menuitem">French A2</a>
+      <a href="french-b1.html" role="menuitem">French B1</a>
+      <a href="french-b2.html" role="menuitem">French B2</a>
+    </div>
+  </div>
+  <a href="index.html#batches">Batches</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+</nav>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <button class="menu-btn" id="menuBtn" type="button">Menu</button>
+        <a class="btn btn-primary" href="#enroll">Book Demo</a>
+      </div>
+    </div>
+  </header>
 
-    <header class="contact-header">
-        <h1>Contact Willkommen Academy</h1>
-        <p>Get In Touch With Our French Language Experts</p>
-        <a href="index.html" class="back-btn">&#11013; Back to Home</a>
-    </header>
+  <main class="wrap" style="padding-top:36px;">
+    <span class="pill">Admissions & Support</span>
+    <h1>Contact Our Team</h1>
+    <p class="sub" style="margin-bottom:24px;">
+      Batch timings, fee details, ya demo class ke liye neeche form bharein.
+    </p>
 
-    <main class="container">
-        
-        <div class="contact-form-section">
-            <h2 class="section-title">Send Us A Message</h2>
-            <form action="https://wa.me/917082814430" method="GET" target="_blank">
-                <div class="form-group">
-                    <label for="name">Your Name</label>
-                    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="email">Email Address</label>
-                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="phone">Phone Number</label>
-                    <input type="tel" id="phone" name="phone" placeholder="Enter your contact number" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="message">Your Message / Query</label>
-                    <textarea id="message" name="message" rows="5" placeholder="Which French level (A1, A2, B1) are you interested in?" required></textarea>
-                </div>
-
-                <button type="submit" class="submit-btn">Send Message</button>
-            </form>
+    <section id="enroll" style="padding-top:0;">
+      <div class="enroll-grid">
+        <div class="card">
+          <span class="tag">Direct Desk</span>
+          <h3 style="margin-bottom:10px;">Office & Inquiry Details</h3>
+          <ul>
+            <li><strong>Classes:</strong> Online Live & Classroom Batches</li>
+            <li><strong>Levels:</strong> French A1, A2, B1, B2</li>
+            <li><strong>Phone / WhatsApp:</strong> Apna number `app.js` mein update karein</li>
+            <li><strong>Email:</strong> Apni official email yahan add karein</li>
+          </ul>
         </div>
 
-        <aside class="info-sidebar">
-            <h2 class="section-title" style="font-size: 22px;">Academy Details</h2>
-            
-            <ul class="contact-detail-list">
-                <li>
-                    <span class="label">Call / WhatsApp:</span>
-                    <span class="value">+91 7082814430</span>
-                </li>
-                <li>
-                    <span class="label">Email Address:</span>
-                    <span class="value">foreignlanguagehisar@gmail.com</span>
-                </li>
-                <li>
-                    <span class="label">Our Location:</span>
-                    <span class="value">Willkommen Academy, Hisar, Haryana, India</span>
-                </li>
-                <li>
-                    <span class="label">Office Timings:</span>
-                    <span class="value">Monday - Saturday: 8:00 AM - 8:00 PM<br>Sunday: Closed</span>
-                </li>
-            </ul>
+        <div class="card">
+          <form id="demoForm">
+            <input id="name" type="text" placeholder="Full Name" required />
+            <input id="phone" type="tel" placeholder="Phone / WhatsApp Number" required />
+            <select id="level" required>
+              <option value="">Select Level</option>
+              <option value="A1">French A1</option>
+              <option value="A2">French A2</option>
+              <option value="B1">French B1</option>
+              <option value="B2">French B2</option>
+            </select>
+            <select id="mode" required>
+              <option value="Online">Online Live</option>
+              <option value="Offline">Offline Classroom</option>
+            </select>
+            <textarea id="note" rows="3" placeholder="Apna question ya preferred timing likhein..."></textarea>
+            <button class="btn btn-primary" type="submit">Send Inquiry on WhatsApp</button>
+            <p id="status" style="font-size:0.9rem; color:var(--blue); font-weight:600;"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
 
-            <a href="https://wa.me/917082814430?text=Hi,%20I%20have%20a%20query%20regarding%20French%20Language%20Courses" target="_blank" class="whatsapp-btn">Chat On WhatsApp</a>
-        </aside>
+  <footer>
+    <div class="wrap strip-inner">
+      <span>© 2026 Best French Language Course</span>
+      <span><a href="index.html" style="color:#fff;">Home</a> · <a href="about.html" style="color:#fff;">About</a></span>
+    </div>
+  </footer>
 
-    </main>
-
+  <a
+  class="wa-float"
+  id="waFloat"
+  href="https://wa.me/917082814430?text=Namaste%2C%20mujhe%20French%20demo%20class%20ki%20detail%20chahiye."
+  target="_blank"
+  rel="noopener"
+>WhatsApp Demo</a>
+<script src="app.js"></script>
 </body>
 </html>
