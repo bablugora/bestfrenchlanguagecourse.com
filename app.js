@@ -79,40 +79,224 @@ document.querySelectorAll("[data-preview]").forEach(btn => {
   });
 });
 
+// days: 0=Sun, 1=Mon, 2=Tue, 3=Wed, 4=Thu, 5=Fri, 6=Sat
+// hour & minute: 24-hour IST format (apne exact batch timings yahan update karein)
 const batches = [
-  { level: "A1", focus: "Foundation & Pronunciation", mode: "Online", time: "Mon–Fri • Morning" },
-  { level: "A1", focus: "Beginner Classroom Batch", mode: "Offline", time: "Mon–Fri • Evening" },
-  { level: "A2", focus: "Conversation & Past Tenses", mode: "Online", time: "Mon–Fri • Evening" },
-  { level: "B1", focus: "DELF B1 Exam Prep", mode: "Online", time: "Weekend + Practice" }
+  {
+    level: "A1",
+    focus: "Foundation & Pronunciation",
+    mode: "Online",
+    time: "Mon–Fri • 09:00 AM IST",
+    days: [1, 2, 3, 4, 5],
+    hour: 9,
+    minute: 0,
+    durationMin: 60
+  },
+  {
+    level: "A1",
+    focus: "Beginner Classroom Batch",
+    mode: "Offline",
+    time: "Mon–Fri • 06:00 PM IST",
+    days: [1, 2, 3, 4, 5],
+    hour: 18,
+    minute: 0,
+    durationMin: 60
+  },
+  {
+    level: "A2",
+    focus: "Conversation & Past Tenses",
+    mode: "Online",
+    time: "Mon–Fri • 07:30 PM IST",
+    days: [1, 2, 3, 4, 5],
+    hour: 19,
+    minute: 30,
+    durationMin: 60
+  },
+  {
+    level: "B1",
+    focus: "DELF B1 Exam Prep",
+    mode: "Online",
+    time: "Sat–Sun • 10:00 AM IST",
+    days: [6, 0],
+    hour: 10,
+    minute: 0,
+    durationMin: 90
+  }
 ];
+
+const IST_OFFSET_MS = 330 * 60 * 1000;
+const pad2 = (n) => String(n).padStart(2, "0");
+
+function formatCountdown(diffMs) {
+  const totalSec = Math.max(0, Math.floor(diffMs / 1000));
+  const d = Math.floor(totalSec / 86400);
+  const h = Math.floor((totalSec % 86400) / 3600);
+  const m = Math.floor((totalSec % 3600) / 60);
+  const s = totalSec % 60;
+  return d > 0
+    ? `${d}d ${pad2(h)}h ${pad2(m)}m ${pad2(s)}s`
+    : `${pad2(h)}h ${pad2(m)}m ${pad2(s)}s`;
+}
+
+function getNextClassInfo(batch, nowMs) {
+  const istNow = new Date(nowMs + IST_OFFSET_MS);
+  const durationMs = (batch.durationMin || 60) * 60 * 1000;
+
+  for (let d = 0; d <= 7; d++) {
+    const candidateDay = (istNow.getUTCDay() + d) % 7;
+    if (!batch.days.includes(candidateDay)) continue;
+
+    const startUtcMs =
+      Date.UTC(
+        istNow.getUTCFullYear(),
+        istNow.getUTCMonth(),
+        istNow.getUTCDate() + d,
+        batch.hour,
+        batch.minute,
+        0
+      ) - IST_OFFSET_MS;
+
+    const endUtcMs = startUtcMs + durationMs;
+
+    if (nowMs >= startUtcMs && nowMs < endUtcMs) {
+      return { live: true, startUtcMs, diffMs: 0 };
+    }
+    if (startUtcMs > nowMs) {
+      return { live: false, startUtcMs, diffMs: startUtcMs - nowMs };
+    }
+  }
+  return null;
+}
 
 const tbody = document.getElementById("batchRows");
 const chips = document.querySelectorAll("#batchFilters .chip");
 
 function renderBatches(filter) {
   if (!tbody) return;
-  const list = filter === "ALL"
-    ? batches
-    : batches.filter(b => b.level === filter || b.mode === filter);
+  const list = batches
+    .map((b, idx) => ({ ...b, idx }))
+    .filter((b) => filter === "ALL" || b.level === filter || b.mode === filter);
 
-  tbody.innerHTML = list.map(b => `
-    <tr>
-      <td><strong>${b.level}</strong></td>
-      <td>${b.focus}</td>
-      <td>${b.mode}</td>
-      <td>${b.time}</td>
-    </tr>
-  `).join("");
+  tbody.innerHTML = list
+    .map(
+      (b) => `
+      <tr>
+        <td><strong>${b.level}</strong></td>
+        <td>${b.focus}</td>
+        <td>${b.mode}</td>
+        <td>${b.time}</td>
+        <td class="batch-countdown" data-batch-idx="${b.idx}">--:--:--</td>
+      </tr>
+    `
+    )
+    .join("");
+
+  updateClocksAndCountdowns();
 }
 
-chips.forEach(chip => {
+function updateClocksAndCountdowns() {
+  const now = new Date();
+  const nowMs = now.getTime();
+
+  const istTimeEl = document.getElementById("istClock");
+  const istDateEl = document.getElementById("istDate");
+  const parisTimeEl = document.getElementById("parisClock");
+  const parisDateEl = document.getElementById("parisDate");
+
+  if (istTimeEl && istDateEl) {
+    istTimeEl.textContent = new Intl.DateTimeFormat("en-IN", {
+      timeZone: "Asia/Kolkata",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: true
+    }).format(now);
+    istDateEl.textContent = new Intl.DateTimeFormat("en-IN", {
+      timeZone: "Asia/Kolkata",
+      weekday: "short",
+      day: "numeric",
+      month: "short",
+      year: "numeric"
+    }).format(now);
+  }
+
+  if (parisTimeEl && parisDateEl) {
+    parisTimeEl.textContent = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Europe/Paris",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false
+    }).format(now);
+    parisDateEl.textContent = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Europe/Paris",
+      weekday: "short",
+      day: "numeric",
+      month: "short",
+      year: "numeric"
+    }).format(now);
+  }
+
+  document.querySelectorAll(".batch-countdown").forEach((cell) => {
+    const idx = Number(cell.dataset.batchIdx);
+    const batch = batches[idx];
+    if (!batch) return;
+    const info = getNextClassInfo(batch, nowMs);
+    if (!info) return;
+
+    cell.classList.toggle("is-live", info.live);
+    cell.textContent = info.live ? "Live Now" : `in ${formatCountdown(info.diffMs)}`;
+  });
+
+  const nextCountdownEl = document.getElementById("nextBatchCountdown");
+  const nextTitleEl = document.getElementById("nextBatchTitle");
+  const nextSlotEl = document.getElementById("nextBatchSlot");
+
+  if (nextCountdownEl && nextTitleEl && nextSlotEl) {
+    let soonest = null;
+    for (const batch of batches) {
+      const info = getNextClassInfo(batch, nowMs);
+      if (!info) continue;
+      if (!soonest || (info.live && !soonest.info.live) || (!soonest.info.live && info.diffMs < soonest.info.diffMs)) {
+        soonest = { batch, info };
+      }
+    }
+
+    if (soonest) {
+      const startDate = new Date(soonest.info.startUtcMs);
+      const istLabel = new Intl.DateTimeFormat("en-IN", {
+        timeZone: "Asia/Kolkata",
+        weekday: "short",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true
+      }).format(startDate);
+      const parisLabel = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Europe/Paris",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+      }).format(startDate);
+
+      nextCountdownEl.textContent = soonest.info.live
+        ? "Live Now"
+        : formatCountdown(soonest.info.diffMs);
+      nextCountdownEl.style.color = soonest.info.live ? "#16a34a" : "var(--navy)";
+      nextTitleEl.textContent = `${soonest.batch.level} • ${soonest.batch.focus}`;
+      nextSlotEl.textContent = `${soonest.batch.mode} · ${istLabel} IST (${parisLabel} Paris)`;
+    }
+  }
+}
+
+chips.forEach((chip) => {
   chip.addEventListener("click", () => {
-    chips.forEach(c => c.classList.remove("active"));
+    chips.forEach((c) => c.classList.remove("active"));
     chip.classList.add("active");
     renderBatches(chip.dataset.filter);
   });
 });
 
+// Apna existing demoForm handler yahan rakhein
 const demoForm = document.getElementById("demoForm");
 if (demoForm) {
   demoForm.addEventListener("submit", e => {
@@ -130,4 +314,7 @@ if (demoForm) {
   });
 }
 
-renderBatches("ALL"); 
+renderBatches("ALL");
+if (document.getElementById("istClock") || document.getElementById("batchRows")) {
+  setInterval(updateClocksAndCountdowns, 1000);
+}
