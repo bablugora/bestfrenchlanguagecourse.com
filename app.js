@@ -297,24 +297,37 @@ chips.forEach((chip) => {
 });
 
 // Apna existing demoForm handler yahan rakhein
-const demoForm = document.getElementById("demoForm");
 if (demoForm) {
-  demoForm.addEventListener("submit", e => {
+  demoForm.addEventListener("submit", (e) => {
     e.preventDefault();
-    const name = document.getElementById("name").value.trim();
-    const phone = document.getElementById("phone").value.trim();
-    const level = document.getElementById("level").value;
-    const mode = document.getElementById("mode").value;
-    const note = document.getElementById("note").value.trim();
+    const name = document.getElementById("name")?.value.trim() || "";
+    const phone = document.getElementById("phone")?.value.trim() || "";
+    const level = document.getElementById("level")?.value || "";
+    const mode = document.getElementById("mode")?.value || "";
+    const note = document.getElementById("note")?.value.trim() || "";
 
-    const msg = `Namaste, mujhe French demo class chahiye.%0AName: ${encodeURIComponent(name)}%0APhone: ${encodeURIComponent(phone)}%0ALevel: ${encodeURIComponent(level)}%0AMode: ${encodeURIComponent(mode)}%0ANote: ${encodeURIComponent(note)}`;
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank", "noopener");
+    const plainMsg = [
+      "Namaste, mujhe French demo class chahiye.",
+      `Name: ${name}`,
+      `Phone: ${phone}`,
+      `Level: ${level}`,
+      `Mode: ${mode}`,
+      `Note: ${note}`
+    ].join("\n");
+
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: "demo_whatsapp_submit",
+      demo_level: level,
+      demo_mode: mode
+    });
+
+    window.open(
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(plainMsg)}`,
+      "_blank",
+      "noopener"
+    );
     const status = document.getElementById("status");
     if (status) status.textContent = "WhatsApp inquiry tab open ho gaya hai.";
   });
-}
-
-renderBatches("ALL");
-if (document.getElementById("istClock") || document.getElementById("batchRows")) {
-  setInterval(updateClocksAndCountdowns, 1000);
 }

@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free French Demo Class | Willkommen French Academy</title>
+  <meta name="description" content="Book a free French A1–B2 demo class, watch course preview, and practice speaking & daily phrases." />
+  <link rel="canonical" href="https://bestfrenchlanguagecourse.com/demo.html" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Free French Demo Class | Willkommen French Academy" />
+<meta property="og:description" content="Book a free French A1–B2 demo class, watch course preview, and practice speaking & daily phrases." />
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!-- Google Tag Manager -->
+ <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K4W39R64"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+
+  <style>
+    .demo-faq details {
+      border-top: 1px solid var(--line, #e2e8f0);
+      padding: 12px 0;
+    }
+    .demo-faq details:first-of-type {
+      border-top: 0;
+      padding-top: 4px;
+    }
+    .demo-faq summary {
+      font-weight: 700;
+      color: var(--navy, #0c2340);
+      cursor: pointer;
+      list-style: none;
+    }
+    .demo-faq p {
+      margin: 8px 0 0;
+      color: var(--muted, #475569);
+      font-size: 0.94rem;
+    }
+    .studio-card {
+      background: #0b1628;
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(11, 22, 40, 0.22);
+      margin-bottom: 28px;
+    }
+    .studio-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 18px;
+      background: rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.88rem;
+    }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ef4444;
+      animation: pulseLive 1.6s infinite;
+    }
+    @keyframes pulseLive {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+    .studio-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.85fr);
+    }
+    .studio-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #050b14;
+    }
+    .studio-stage iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .studio-side {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      background: linear-gradient(180deg, #10203a 0%, #0b1628 100%);
+    }
+    .studio-meta {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      margin: 6px 0 0;
+    }
+    .studio-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    .studio-chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: transparent;
+      color: #e2e8f0;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .studio-chip.active {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #fff;
+    }
+    .studio-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .studio-actions .btn-primary {
+      color: #fff;
+      text-align: center;
+    }
+    .studio-actions .btn-ghost {
+      color: #609fde;
+      border-color: rgba(255, 255, 255, 0.25);
+      text-align: center;
+    }
+    @media (max-width: 900px) {
+      .studio-body { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K4W39R64" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div class="tricolor"></div>
+
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span class="brand-dot"></span><span>Willkommen French Academy</span></a>
+      <nav class="links" id="navLinks">
+        <div class="dropdown" id="coursesDropdown">
+          <button class="drop-btn" id="coursesDropBtn" type="button" aria-expanded="false">Courses ▾</button>
+          <div class="drop-menu" role="menu">
+            <a href="index.html#courses" role="menuitem">All Courses</a>
+            <a href="french-a1.html" role="menuitem">French A1</a>
+            <a href="french-a2.html" role="menuitem">French A2</a>
+            <a href="french-b1.html" role="menuitem">French B1</a>
+            <a href="french-b2.html" role="menuitem">French B2</a>
+          </div>
+        </div>
+        <a href="index.html#batches">Batches</a>
+        <a class="active" href="demo.html">Demo</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <button class="menu-btn" id="menuBtn" type="button">Menu</button>
+        <a class="btn btn-primary" href="#demo-form-section">Enroll Now</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" style="padding-top:36px;">
+    <section class="studio-card" id="liveDemoCard">
+      <div class="tricolor"></div>
+      <div class="studio-topbar">
+        <span class="live-pill"><span class="live-dot"></span><span>DEMO STREAM</span></span>
+        <span id="studioClock" style="color:#e2e8f0; font-weight:600;">IST Live</span>
+        <span id="demoSlotLabel" style="color:#93c5fd;">Next Slot: Daily 06:00 PM IST</span>
+      </div>
+
+      <div class="studio-body">
+        <div class="studio-stage">
+          <iframe
+            id="demoFrame"
+            src="https://www.youtube-nocookie.com/embed/Hax1lBDxeHA"
+            title="French Live Demo Class"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <div class="studio-side">
+          <div>
+            <small style="color:#93c5fd; font-weight:700; text-transform:uppercase; letter-spacing:0.06em;">
+              Willkommen Live Room
+            </small>
+            <h2 style="color:#fff; margin:6px 0 0; font-size:1.35rem;">Interactive Demo Session</h2>
+            <p class="studio-meta" id="studioFocus">
+              A1 Intro: Greetings, self-introduction, aur nasal sound basics.
+            </p>
+
+            <div class="studio-chips">
+              <button class="studio-chip active" type="button" data-demo-level="A1">A1 Intro</button>
+              <button class="studio-chip" type="button" data-demo-level="A2">A2 Daily</button>
+              <button class="studio-chip" type="button" data-demo-level="B1">B1 DELF</button>
+            </div>
+            <div style="margin-top:14px; padding:12px; border-radius:12px; background:rgba(255,255,255,0.06);">
+  <div id="studioSampleFr" style="font-weight:700; color:#fff;">Bonjour ! Je m'appelle Camille et j'habite à Hisar.</div>
+  <div id="studioSampleEn" style="font-size:0.84rem; color:#cbd5e1; margin:4px 0 10px;">Hello! My name is Camille and I live in Hisar.</div>
+  <button class="studio-chip" id="studioSpeakBtn" type="button">Listen FR</button>
+</div>
+          </div>
+
+          <div class="studio-actions">
+            <a class="btn btn-primary" href="#demoForm">Register for Live Link</a>
+            <a
+              class="btn btn-ghost"
+              href="https://wa.me/917082814430?text=Namaste%2C%20mujhe%20aaj%20ke%20live%20French%20demo%20ka%20link%20chahiye."
+              target="_blank"
+              rel="noopener"
+            >Request Live Link on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <span class="pill">Live Demo • A1–B2 • Online &amp; Offline</span>
+    <h1>Book a Free Demo Class</h1>
+    <p class="sub" style="margin-bottom:24px;">
+      Pehle demo video aur speaking flow dekhein, phir apna preferred slot reserve karein.
+    </p>
+
+    <!-- Demo Highlights + Quick Form -->
+    <section id="demo-form-section" class="enroll-grid" style="padding:0 0 28px;">
+      <div class="card">
+        <span class="tag">Demo Highlights</span>
+        <h2 style="margin-bottom:10px;">What You Will Experience</h2>
+        <ul>
+          <li><strong>Pronunciation Check:</strong> French vowels, liaison, aur silent letters ka live feedback.</li>
+          <li><strong>Speaking Flow:</strong> Self-introduction aur everyday Q&amp;A practice.</li>
+          <li><strong>Level Placement:</strong> A1, A2, B1, ya B2 mein se sahi batch selection.</li>
+          <li><strong>DELF / DALF Roadmap:</strong> Exam pattern aur study hours ki clear planning.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="tag">Direct Admission</span>
+        <h2 style="margin-bottom:10px;">Reserve Your Demo Seat</h2>
+        <form id="demoForm">
+          <input id="name" type="text" placeholder="Full Name" required />
+          <input id="phone" type="tel" placeholder="Phone / WhatsApp Number" required />
+          <select id="level" required>
+            <option value="">Select Level</option>
+            <option value="A1">French A1</option>
+            <option value="A2">French A2</option>
+            <option value="B1">French B1</option>
+            <option value="B2">French B2</option>
+          </select>
+          <select id="mode" required>
+            <option value="Online">Online Live</option>
+            <option value="Offline">Offline Classroom (Hisar)</option>
+          </select>
+          <textarea id="note" rows="3" placeholder="Preferred time (Morning/Evening) ya goal..."></textarea>
+          <button class="btn btn-primary" type="submit">Send Inquiry on WhatsApp</button>
+          <p id="status" style="font-size:0.9rem; color:var(--blue); font-weight:600;"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Speaking & Learning Practice -->
+    <section style="padding:18px 0 36px;">
+      <div class="sec-head">
+        <h2>Speaking &amp; Learning Warmup</h2>
+        <p class="sub">Demo se pehle in 3 blocks ko try karein — class mein yahin se speaking start hoti hai.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <span class="tag">Speaking</span>
+          <h3>60-Sec Self Intro</h3>
+          <ul>
+            <li><em>Bonjour, je m'appelle [Name].</em></li>
+            <li><em>J'habite à Hisar.</em></li>
+            <li><em>Je veux apprendre le français pour...</em></li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <span class="tag">Learning</span>
+          <h3>Core Grammar Focus</h3>
+          <ul>
+            <li>Pronunciation &amp; liaison rules</li>
+            <li><em>Être / Avoir</em> &amp; present tense</li>
+            <li>Question framing in daily chats</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <span class="tag">Demo Flow</span>
+          <h3>What Happens in Demo</h3>
+          <ul>
+            <li>Level check (A1–B2 placement)</li>
+            <li>Live sample dialogue &amp; feedback</li>
+            <li>Batch timing &amp; fee clarity</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+    <!-- Student Outcomes & Demo FAQ -->
+    <section style="padding:10px 0 40px;">
+      <div class="grid-3" style="margin-bottom:24px;">
+        <article class="card">
+          <span class="tag">A1–A2 Learners</span>
+          <h3>Confidence in 3 Weeks</h3>
+          <p class="sub" style="margin-bottom:0;">
+            Students self-introduction, daily routines, aur basic cafe/travel phrases bina hesitation bolne lagte hain.
+          </p>
+        </article>
+        <article class="card">
+          <span class="tag">DELF Prep</span>
+          <h3>Exam-Ready Structure</h3>
+          <p class="sub" style="margin-bottom:0;">
+            Listening, speaking, reading, aur writing ke liye weekly mock drills aur trainer feedback milta hai.
+          </p>
+        </article>
+        <article class="card">
+          <span class="tag">Small Batches</span>
+          <h3>Personal Attention</h3>
+          <p class="sub" style="margin-bottom:0;">
+            Hisar offline aur online live dono modes mein har student ko speaking turn aur doubt support milta hai.
+          </p>
+        </article>
+      </div>
+
+      <div class="card">
+        <span class="tag">FAQ</span>
+        <h2 style="margin-bottom:12px;">Demo Class FAQs</h2>
+        <div class="demo-faq">
+          <details open>
+            <summary>Kya demo class sach mein free hai?</summary>
+            <p>Haan, pehla demo session free hai — aap teaching style, pronunciation feedback, aur batch pace check kar sakte hain.</p>
+          </details>
+          <details>
+            <summary>Live class ka link kab milta hai?</summary>
+            <p>Form submit karne ya WhatsApp (+91 7082814430) par level confirm karne ke baad next IST slot ka link share kiya jata hai.</p>
+          </details>
+          <details>
+            <summary>Mujhe bilkul French nahi aati — kya main join kar sakta hoon?</summary>
+            <p>Haan, A1 Foundation batch zero-level learners ke liye hi hai; alphabets aur sounds se shuruat hoti hai.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap strip-inner">
+      <span>© 2026 Best French Language Course</span>
+      <span><a href="index.html" style="color:#fff;">Home</a> · <a href="about.html" style="color:#fff;">About</a> · <a href="contact.html" style="color:#fff;">Contact</a></span>
+    </div>
+  </footer>
+
+  <a
+    class="wa-float"
+    id="waFloat"
+    href="https://wa.me/917082814430?text=Namaste%2C%20mujhe%20French%20demo%20class%20ki%20detail%20chahiye."
+    target="_blank"
+    rel="noopener"
+  >WhatsApp Demo</a>
+
+  <script src="./app.js"></script>
+  <script>
+    const demoLevelData = {
+      A1: {
+        focus: "A1 Intro: Greetings, self-introduction, aur nasal sound basics.",
+        sampleFr: "Bonjour ! Je m'appelle Camille et j'habite à Hisar.",
+        sampleEn: "Hello! My name is Camille and I live in Hisar."
+      },
+      A2: {
+        focus: "A2 Daily: Past tense storytelling aur travel dialogues.",
+        sampleFr: "Hier, j'ai pratiqué le français pendant une heure.",
+        sampleEn: "Yesterday, I practiced French for one hour."
+      },
+      B1: {
+        focus: "B1 DELF: Opinion framing, debate cues, aur exam strategy.",
+        sampleFr: "À mon avis, la pratique régulière est essentielle.",
+        sampleEn: "In my opinion, regular practice is essential."
+      }
+    };
+
+    const levelSelect = document.getElementById("level");
+    const submitBtn = document.querySelector("#demoForm button[type='submit']");
+    const sampleFrEl = document.getElementById("studioSampleFr");
+    const sampleEnEl = document.getElementById("studioSampleEn");
+    const speakSampleBtn = document.getElementById("studioSpeakBtn");
+    const focusEl = document.getElementById("studioFocus");
+    const studioClock = document.getElementById("studioClock");
+
+    function syncDemoLevel(lvl) {
+      const item = demoLevelData[lvl];
+      if (!item) return;
+      if (focusEl) focusEl.textContent = item.focus;
+      if (sampleFrEl) sampleFrEl.textContent = item.sampleFr;
+      if (sampleEnEl) sampleEnEl.textContent = item.sampleEn;
+      if (levelSelect) levelSelect.value = lvl;
+      if (submitBtn) submitBtn.textContent = `Book ${lvl} Free Demo on WhatsApp`;
+    }
+
+    document.querySelectorAll("[data-demo-level]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-demo-level]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        syncDemoLevel(btn.dataset.demoLevel);
+      });
+    });
+
+    if (levelSelect) {
+      levelSelect.addEventListener("change", () => {
+        if (submitBtn) {
+          submitBtn.textContent = levelSelect.value
+            ? `Book ${levelSelect.value} Free Demo on WhatsApp`
+            : "Send Inquiry on WhatsApp";
+        }
+      });
+    }
+
+    if (speakSampleBtn && sampleFrEl) {
+      speakSampleBtn.addEventListener("click", () => {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(sampleFrEl.textContent);
+        utter.lang = "fr-FR";
+        window.speechSynthesis.speak(utter);
+      });
+    }
+
+    if (studioClock) {
+      const tick = () => {
+        studioClock.textContent =
+          "IST: " +
+          new Intl.DateTimeFormat("en-IN", {
+            timeZone: "Asia/Kolkata",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: true
+          }).format(new Date());
+      };
+      tick();
+      setInterval(tick, 1000);
+    }
+  </script>
