@@ -346,3 +346,58 @@ if (document.readyState === "loading") {
 } else {
   initLiveSchedule();
 }
+(() => {
+  const modal = document.getElementById("frenchPopup");
+  if (!modal) return;
+
+  const STORAGE_KEY = "popup.dismissed";
+
+  function openModal() {
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeModal() {
+    modal.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  function dismissForever() {
+    try {
+      localStorage.setItem(STORAGE_KEY, "true");
+    } catch {}
+    closeModal();
+  }
+
+  let shouldShow = true;
+  try {
+    shouldShow = localStorage.getItem(STORAGE_KEY) !== "true";
+  } catch {}
+
+  if (shouldShow) {
+    window.addEventListener("DOMContentLoaded", () => {
+      setTimeout(openModal, 700);
+    });
+  }
+
+  modal.querySelectorAll("[data-popup-close]").forEach((el) => {
+    el.addEventListener("click", closeModal);
+  });
+
+  modal.querySelector("[data-popup-dismiss]")?.addEventListener("click", dismissForever);
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !modal.hidden) closeModal();
+  });
+
+  const waCta = document.getElementById("popupWaCta");
+  if (waCta) {
+    waCta.addEventListener("click", () => {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: "popup_whatsapp_click",
+        popup_source: "batch_modal"
+      });
+    });
+  }
+})();

@@ -639,3 +639,188 @@ MIT License, Copyright (c) david-mohseni (David Mohseni)
     height: 34px;
   }
 }
+.promo-modal[hidden] {
+  display: none;
+}
+
+.promo-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+.promo-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  cursor: pointer;
+}
+
+.promo-modal__card {
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.promo-modal__close {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  z-index: 2;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.promo-modal__close:hover {
+  color: #fde047;
+}
+
+.promo-modal__header {
+  background: #172554;
+  color: #fff;
+  text-align: center;
+  padding: 22px 16px;
+}
+
+.promo-modal__eyebrow {
+  margin: 0;
+  color: #fde047;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.promo-modal__badge {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #facc15;
+  color: #172554;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.promo-modal__levels {
+  margin-top: 12px;
+}
+
+.promo-modal__levels h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #fff;
+}
+
+.promo-modal__pills {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.promo-modal__pills span {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+
+.promo-modal__mode {
+  margin: 12px 0 0;
+  color: #fde047;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.promo-modal__start {
+  margin: 6px 0 0;
+  color: #fde047;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.promo-modal__body {
+  padding: 16px;
+  color: #374151;
+  font-size: 14px;
+}
+
+.promo-modal__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.promo-modal__contact {
+  text-align: center;
+  border-top: 1px solid #e5e7eb;
+  padding-top: 12px;
+  margin-top: 12px;
+}
+
+.promo-modal__contact p {
+  margin: 0;
+  font-weight: 700;
+  color: #172554;
+}
+
+.promo-modal__contact a {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #1d4ed8;
+  text-decoration: none;
+}
+
+.promo-modal__cta {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #16a34a;
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 800;
+}
+
+.promo-modal__cta:hover {
+  background: #15803d;
+}
+
+.promo-modal__dismiss {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 6px;
+  border: 0;
+  background: transparent;
+  color: #6b7280;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.promo-modal__dismiss:hover {
+  color: #111827;
+}
