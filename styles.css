@@ -606,3 +606,36 @@ MIT License, Copyright (c) david-mohseni (David Mohseni)
 .batch-countdown.is-live {
   color: #16a34a;
 }
+@media (max-width: 768px) {
+  .wa-float,
+  .wa-float.uiv-demo-btn,
+  a#waFloat.wa-float.uiv-demo-btn {
+    position: fixed;
+    right: 14px;
+    bottom: 14px;
+    left: auto;
+    width: 86px;
+    height: 86px;
+    min-width: 86px;
+    max-width: 86px;
+    padding: 0;
+    border-radius: 50%;
+    background: #000;
+    color: #fff;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+    display: grid;
+    place-content: center;
+    overflow: hidden;
+    font-size: 9px;
+  }
+
+  .wa-float.uiv-demo-btn .uiv-demo-btn__text > span {
+    inset: 5px;
+    transform: rotate(calc(20deg * var(--index)));
+  }
+
+  .wa-float.uiv-demo-btn .uiv-demo-btn__circle {
+    width: 34px;
+    height: 34px;
+  }
+}
