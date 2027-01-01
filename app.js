@@ -332,3 +332,17 @@ if (demoForm) {
     if (status) status.textContent = "WhatsApp inquiry tab open ho gaya hai.";
   });
 }
+function initLiveSchedule() {
+  if (tbody) {
+    renderBatches("ALL");
+  } else {
+    updateClocksAndCountdowns();
+  }
+  setInterval(updateClocksAndCountdowns, 1000);
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initLiveSchedule);
+} else {
+  initLiveSchedule();
+}
