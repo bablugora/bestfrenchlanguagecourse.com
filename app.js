@@ -296,7 +296,8 @@ chips.forEach((chip) => {
   });
 });
 
-// Apna existing demoForm handler yahan rakhein
+const demoForm = document.getElementById("demoForm");
+
 if (demoForm) {
   demoForm.addEventListener("submit", (e) => {
     e.preventDefault();
