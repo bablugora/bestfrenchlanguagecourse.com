@@ -319,19 +319,90 @@ footer {
   padding: 28px 0;
   font-size: 0.92rem;
 }
-
-.wa-float {
+/*
+From Uiverse.io by mohammed_5341 - https://uiverse.io/mohammed_5341/dangerous-panther-26
+MIT License, Copyright (c) Creatlydev (Samir Yangua Ruiz), mohammed_5341 (Mohammed Unais)
+*/
+.wa-float.uiv-demo-btn {
   position: fixed;
   right: 20px;
   bottom: 20px;
   z-index: 40;
-  background: #16a34a;
+  cursor: pointer;
+  border: none;
+  background: #000;
   color: #fff;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: grid;
+  place-content: center;
   text-decoration: none;
-  font-weight: 700;
-  padding: 12px 18px;
-  border-radius: 999px;
+  font-weight: 600;
+  font-size: 11px;
+  line-height: 1;
   box-shadow: 0 12px 26px rgba(22, 163, 74, 0.35);
+  transition:
+    background 300ms,
+    transform 200ms;
+}
+
+.wa-float.uiv-demo-btn .uiv-demo-btn__text {
+  position: absolute;
+  inset: 0;
+  animation: uiv-demo-text-rotation 8s linear infinite;
+}
+
+.wa-float.uiv-demo-btn .uiv-demo-btn__text > span {
+  position: absolute;
+  transform: rotate(calc(19deg * var(--index)));
+  inset: 7px;
+  text-align: center;
+}
+
+.wa-float.uiv-demo-btn .uiv-demo-btn__circle {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  background: #fff;
+  color: #000;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wa-float.uiv-demo-btn .uiv-demo-btn__icon--copy {
+  position: absolute;
+  transform: translate(-150%, 150%);
+}
+
+.wa-float.uiv-demo-btn:hover {
+  background: #f9e828;
+  color: #000;
+  transform: scale(1.05);
+}
+
+.wa-float.uiv-demo-btn:hover .uiv-demo-btn__icon {
+  color: #000;
+}
+
+.wa-float.uiv-demo-btn:hover .uiv-demo-btn__icon:first-child {
+  transition: transform 0.3s ease-in-out;
+  transform: translate(150%, -150%);
+}
+
+.wa-float.uiv-demo-btn:hover .uiv-demo-btn__icon--copy {
+  transition: transform 0.3s ease-in-out 0.1s;
+  transform: translate(0);
+}
+
+@keyframes uiv-demo-text-rotation {
+  to {
+    rotate: 360deg;
+  }
 }
 
 @media (max-width: 900px) {
